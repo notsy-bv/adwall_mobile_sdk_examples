@@ -6,11 +6,13 @@ final class ScenarioListViewController: UITableViewController {
         case wholePage
         case partialPage
         case brandedAppearance
+        case webArticle
 
         var title: String {
             switch self {
             case .wholePage: return "Whole page"
             case .partialPage: return "Part of screen"
+            case .webArticle: return "Web article"
             case .brandedAppearance: return "Branded styling"
             }
         }
@@ -19,6 +21,7 @@ final class ScenarioListViewController: UITableViewController {
             switch self {
             case .wholePage: return "Protect the complete article from the first frame"
             case .partialPage: return "Keep the introduction visible and gate the remaining article"
+            case .webArticle: return "Gate a web article and recover its content process"
             case .brandedAppearance: return "Same whole-page coverage, restyled with publisher colors and fonts"
             }
         }
@@ -27,6 +30,7 @@ final class ScenarioListViewController: UITableViewController {
             switch self {
             case .wholePage: return "rectangle.fill"
             case .partialPage: return "rectangle.split.2x1"
+            case .webArticle: return "globe"
             case .brandedAppearance: return "paintpalette"
             }
         }
@@ -34,7 +38,7 @@ final class ScenarioListViewController: UITableViewController {
         var gateScope: ArticleGateScope {
             switch self {
             case .wholePage: return .wholePage
-            case .partialPage: return .partialPage
+            case .partialPage, .webArticle: return .partialPage
             case .brandedAppearance: return .brandedAppearance
             }
         }
@@ -85,6 +89,10 @@ final class ScenarioListViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let scenario = Scenario.allCases[indexPath.row]
+        if scenario == .webArticle {
+            navigationController?.pushViewController(WebArticleViewController(adWall: adWall), animated: true)
+            return
+        }
         let controller = ArticleViewController(
             article: DemoContent.article,
             adWall: adWall,

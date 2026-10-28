@@ -1,5 +1,6 @@
 #import "ScenarioListViewController.h"
 #import "ArticleViewController.h"
+#import "WebArticleViewController.h"
 #import "DemoModels.h"
 #import <MembranaAdWallSDK/MembranaAdWallSDK-Swift.h>
 
@@ -51,7 +52,7 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 3;
+    return 4;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -74,6 +75,11 @@
             content.image = [UIImage systemImageNamed:@"paintpalette"];
             break;
     }
+    if (indexPath.row == 3) {
+        content.text = @"Web article";
+        content.secondaryText = @"Gate a web article and recover its content process";
+        content.image = [UIImage systemImageNamed:@"globe"];
+    }
     content.imageProperties.tintColor = UIColor.systemPinkColor;
     content.textProperties.numberOfLines = 2;
     content.secondaryTextProperties.numberOfLines = 2;
@@ -85,6 +91,10 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (indexPath.row == 3) {
+        [self.navigationController pushViewController:[[WebArticleViewController alloc] initWithAdWall:self.adWall] animated:YES];
+        return;
+    }
     DemoArticleGateScope scope = [ScenarioListViewController scopeForRow:indexPath.row];
     UIViewController *controller = [[ArticleViewController alloc] initWithArticle:DemoContent.article
                                                                            adWall:self.adWall

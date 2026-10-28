@@ -109,6 +109,7 @@ private enum SwiftUIGateScope: CaseIterable, Identifiable {
     case partialPage
     /// Same whole-page coverage as `wholePage`; only the wall's styling differs.
     case brandedAppearance
+    case webArticle
 
     var id: Self { self }
 
@@ -116,6 +117,7 @@ private enum SwiftUIGateScope: CaseIterable, Identifiable {
         switch self {
         case .wholePage: return "Whole page"
         case .partialPage: return "Part of screen"
+        case .webArticle: return "Web article"
         case .brandedAppearance: return "Branded styling"
         }
     }
@@ -124,6 +126,7 @@ private enum SwiftUIGateScope: CaseIterable, Identifiable {
         switch self {
         case .wholePage: return "Protect the complete article from the first frame"
         case .partialPage: return "Keep the introduction visible and gate the remaining article"
+        case .webArticle: return "Gate a web article and recover its content process"
         case .brandedAppearance: return "Same whole-page coverage, restyled with publisher colors and fonts"
         }
     }
@@ -132,6 +135,7 @@ private enum SwiftUIGateScope: CaseIterable, Identifiable {
         switch self {
         case .wholePage: return "rectangle.fill"
         case .partialPage: return "rectangle.split.2x1"
+        case .webArticle: return "globe"
         case .brandedAppearance: return "paintpalette"
         }
     }
@@ -158,14 +162,19 @@ private enum SwiftUIGateScope: CaseIterable, Identifiable {
 private struct ScenarioListView: View {
     @ObservedObject var model: SwiftUIDemoModel
 
+    @ViewBuilder
+    private func destination(for scope: SwiftUIGateScope) -> some View {
+        if scope == .webArticle {
+            WebArticleView(model: model)
+        } else {
+            SwiftUIArticleView(article: DemoContent.article, model: model, gateScope: scope)
+        }
+    }
+
     var body: some View {
         List(SwiftUIGateScope.allCases) { scope in
             NavigationLink(
-                destination: SwiftUIArticleView(
-                    article: DemoContent.article,
-                    model: model,
-                    gateScope: scope
-                )
+                destination: destination(for: scope)
             ) {
                 Label {
                     VStack(alignment: .leading, spacing: 5) {

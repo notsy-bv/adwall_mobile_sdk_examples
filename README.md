@@ -43,6 +43,16 @@ copy committed here.
 
 The `iOS/` sources and committed Xcode project are synchronized from the private SDK repository. The project resolves MembranaAdWall SDK from [`notsy-bv/adwall_mobile_sdk_ios_resources`](https://github.com/notsy-bv/adwall_mobile_sdk_ios_resources). The iOS synchronization leaves Android example directories untouched.
 
+The **Web article** scenario in all three iOS apps places a native introduction above a
+content-sized, non-scrolling `WKWebView`, then gates the web view after its first successful load.
+It demonstrates recovery from web content process termination by loading the original Membrana Media
+article URL, a limit of two automatic attempts per minute, a visible **Reload article** fallback
+for termination or navigation failure, and height measurement after navigation and content changes.
+The samples include a commented retained-HTML/base-URL recovery alternative beside the URL path.
+Height comes from `document.body.scrollHeight`; a feed must own source and recovery per web view.
+Unlock is preserved across recovery; the wall is requested at most once per screen. Reward callbacks
+can precede ad dismissal, so web layout work waits until the view is visible again.
+
 ## Android
 
 1. Open the `Android/` folder in Android Studio. It is one Gradle project that resolves
@@ -50,9 +60,15 @@ The `iOS/` sources and committed Xcode project are synchronized from the private
 2. Run `demo-views` (Android Views in Kotlin, with a Java callback bridge) or `demo-compose`
    (Jetpack Compose). Each module owns its own content and UI.
 
-Each example offers a whole-page, a partial-page, and a branded wall, and is commented as publisher
-integration steps 1-5 in `DemoApplication.kt` and the article screen, from creating the SDK instance
+Each example offers a whole-page, a partial-page, a branded wall, and a **Web article** scenario,
+and is commented as publisher integration steps 1-5 in `DemoApplication.kt` and the article screen, from creating the SDK instance
 through granting access in the unlock callback.
+
+The Web article scenario uses the same Membrana Media URL as iOS. It demonstrates a native intro,
+a content-sized WebView, one partial gate, bounded renderer recovery (API 26+), and visible manual
+retry. Android replaces an unusable WebView inside a stable protected container; the access decision
+survives recovery. The Views app uses its Java bridge; Compose uses AndroidView with AdWallGate.
+Their recovery code also shows a retained-HTML/base-URL alternative; each feed item owns its source.
 
 As on iOS, the apps request the live `membrana-media-demo` settings, and `DemoApplication.kt`
 carries `membrana-media-demo-rewarded-only` as a commented alternative, so switching is a one-line

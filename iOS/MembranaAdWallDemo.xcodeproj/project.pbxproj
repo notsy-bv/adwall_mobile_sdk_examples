@@ -29,6 +29,9 @@
 		DDF008FE6E05079AE4A0E040 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A4F48BA05145EB39188CF6DC /* Foundation.framework */; };
 		E0CAF362AA582D3B1C3812A3 /* DemoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CCEBAC35806976B475DB8F3 /* DemoModels.swift */; };
 		E69DBEACF4304CCE80CFD359 /* ArticleViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = E19C6930CDFC637C5D326B01 /* ArticleViewController.m */; };
+		1D5875564AA6140B4747196C /* WebArticleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB227AC262390A69B95D19BA /* WebArticleViewController.swift */; };
+		AF0B61D20E66EAD38F14B1B6 /* WebArticleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB21643BB4FDEA96E2005970 /* WebArticleView.swift */; };
+		7E12157FA224BEF829629870 /* WebArticleViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C31C6C750F3357509A34BDBA /* WebArticleViewController.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +58,10 @@
 		E19C6930CDFC637C5D326B01 /* ArticleViewController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = ArticleViewController.m; sourceTree = "<group>"; };
 		E9A93EC27A5A4B55CCEE9F3B /* DemoObjC.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DemoObjC.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCEEFDF38E710DCA82D01900 /* main.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		FB227AC262390A69B95D19BA /* WebArticleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebArticleViewController.swift; sourceTree = "<group>"; };
+		DB21643BB4FDEA96E2005970 /* WebArticleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebArticleView.swift; sourceTree = "<group>"; };
+		C31C6C750F3357509A34BDBA /* WebArticleViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WebArticleViewController.m; sourceTree = "<group>"; };
+		7B02E1A3DF13F065A1343F9C /* WebArticleViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WebArticleViewController.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,7 +101,9 @@
 				DBF64268302D61D63227BF87 /* AppDelegate.h */,
 				D5B6BEDDD500E009506EA8BC /* AppDelegate.m */,
 				384D7294DDEEBAA09BD837D2 /* ArticleViewController.h */,
+				7B02E1A3DF13F065A1343F9C /* WebArticleViewController.h */,
 				E19C6930CDFC637C5D326B01 /* ArticleViewController.m */,
+				C31C6C750F3357509A34BDBA /* WebArticleViewController.m */,
 				6D821122026A615BB3485664 /* DemoModels.h */,
 				3887CEFBA7D9C1141F4976B5 /* DemoModels.m */,
 				2D9C8B02C73FD8A17476E843 /* ScenarioListViewController.h */,
@@ -132,6 +141,7 @@
 			children = (
 				1106991A28CE55CC29DFF5DD /* AppDelegate.swift */,
 				8474329D671748D1D4FE1CB3 /* ArticleViewController.swift */,
+				FB227AC262390A69B95D19BA /* WebArticleViewController.swift */,
 				6B57D84664C1F69E34FDCDDA /* DemoModels.swift */,
 				7933A73E2D8AC6B7D906590D /* ScenarioListViewController.swift */,
 				5CE000000000000000000012 /* SceneDelegate.swift */,
@@ -155,6 +165,7 @@
 			children = (
 				6CCEBAC35806976B475DB8F3 /* DemoModels.swift */,
 				6EBBFDFB8C1DCF824BA46139 /* DemoSwiftUIApp.swift */,
+				DB21643BB4FDEA96E2005970 /* WebArticleView.swift */,
 			);
 			name = DemoSwiftUI;
 			path = DemoSwiftUI;
@@ -299,6 +310,7 @@
 			files = (
 				5B84A7813BC74EE1254BCAB6 /* AppDelegate.swift in Sources */,
 				AA833140AE890DF6CED5DF16 /* ArticleViewController.swift in Sources */,
+				1D5875564AA6140B4747196C /* WebArticleViewController.swift in Sources */,
 				31FF06631E0086754B93876B /* DemoModels.swift in Sources */,
 				1D5C836058D26BF4BA006183 /* ScenarioListViewController.swift in Sources */,
 				5CE000000000000000000011 /* SceneDelegate.swift in Sources */,
@@ -311,6 +323,7 @@
 			files = (
 				E0CAF362AA582D3B1C3812A3 /* DemoModels.swift in Sources */,
 				A1E5C95CD09DA3ED10FFD99A /* DemoSwiftUIApp.swift in Sources */,
+				AF0B61D20E66EAD38F14B1B6 /* WebArticleView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -320,6 +333,7 @@
 			files = (
 				3EE9D03B001CF11CED8BF722 /* AppDelegate.m in Sources */,
 				E69DBEACF4304CCE80CFD359 /* ArticleViewController.m in Sources */,
+				7E12157FA224BEF829629870 /* WebArticleViewController.m in Sources */,
 				BCA4057882DABC658E38ABE6 /* DemoModels.m in Sources */,
 				97AA17975261C514BAAF7F55 /* ScenarioListViewController.m in Sources */,
 				5CE000000000000000000013 /* SceneDelegate.m in Sources */,
@@ -591,7 +605,7 @@
 			repositoryURL = "https://github.com/notsy-bv/adwall_mobile_sdk_ios_resources.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.1;
+				minimumVersion = 1.0.2;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
