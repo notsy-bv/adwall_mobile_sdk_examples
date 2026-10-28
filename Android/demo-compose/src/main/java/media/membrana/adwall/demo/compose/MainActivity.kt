@@ -103,7 +103,8 @@ private fun Demo(adWall: AdWall, updateBar: (String, String?, Boolean) -> Unit) 
                 }
             }
         } else key(scenario) {
-            Article(
+            if (scenario == 3) WebArticle(adWall, onStatus = { status = it })
+            else Article(
                 adWall,
                 partial = scenario == 1,
                 branded = scenario == 2,

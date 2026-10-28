@@ -48,12 +48,12 @@ Then add the SDK to your app module, with exactly one of the two artifacts:
 ```kotlin
 dependencies {
     // With the Google Mobile Ads SDK (play-services-ads):
-    implementation("media.membrana:adwall-sdk:1.0.1")
+    implementation("media.membrana:adwall-sdk:1.0.2")
     // Or, with GMA Next-Gen:
-    // implementation("media.membrana:adwall-sdk-nextgen:1.0.1")
+    // implementation("media.membrana:adwall-sdk-nextgen:1.0.2")
 
     // Add only for Jetpack Compose integration.
-    implementation("media.membrana:adwall-compose:1.0.1")
+    implementation("media.membrana:adwall-compose:1.0.2")
 }
 ```
 
@@ -282,6 +282,50 @@ the callbacks they need. `OneShotPreDrawListener` (AndroidX Core) is the Java co
   until the ad finishes, then receives its single outcome.
 - Other Activity destruction ends the wall. Outside a configuration change, a Compose gate's wall
   also ends when the gate leaves the composition, as when navigation disposes its screen.
+
+## Web content (WebView)
+
+After backgrounding, a store visit, or a full-screen ad, a WebView renderer can terminate, for
+example under memory pressure. This is not specific to AdWall and does not establish an incident's
+root cause. The publisher owns web content recovery.
+
+On API 26+, handle `WebViewClient.onRenderProcessGone`: remove and destroy the supplied WebView,
+release its references, create a replacement inside a **stable protected container**, and load the
+retained **original article URL**. The dead WebView cannot be reused. `reload()` also risks following
+a URL rewritten by infinite scroll or the History API. Retain each article’s assembled HTML and base URL when using
+`loadDataWithBaseURL`; a URL value does not reconstruct API-loaded HTML. Return `true` only when handling cleanup and recovery/fallback; an empty
+handler leaves a broken view, while `false` can terminate the app. API 24–25 have no equivalent
+platform callback, so renderer recovery needs separate device QA there.
+
+```kotlin
+override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+    articleHost.removeView(view)
+    view.destroy()
+    webView = null
+    // This app-owned helper allows two attempts per minute, creates a new WebView,
+    // and loads articleUrl; otherwise it shows a visible Reload article control.
+    recoverOriginalArticleOrShowRetry()
+    return true
+}
+```
+
+HTML-mode replacement loads the original source rather than fetching the mutable current URL:
+
+```kotlin
+replacement.loadDataWithBaseURL(articleBaseUrl, articleHtml, "text/html", "UTF-8", null)
+```
+
+Keep that source and budget separately for every web view in a feed. Reinstall WebView settings,
+client, and app-owned CSS/JS for each replacement/new document; Android does not preserve a destroyed
+view’s scripts. Without a renderer handler Android can terminate the app, rather than self-reload.
+
+Bound retries, show the same fallback for main-frame load/HTTP errors, and ignore failed
+subresources. Read `document.body.scrollHeight` after navigation and later page-height changes when the publisher Activity
+is resumed with window focus; bound `vh` feedback. `onContentUnlocked` can arrive before the ad
+Activity closes, so record access there and defer web work. Gate once per host and keep unlock
+through renderer replacement and Activity recreation. The Views/Java and Compose web-article
+examples show the complete flow. Android must replace a terminated WebView; iOS's counterpart is
+`WKNavigationDelegate.webViewWebContentProcessDidTerminate(_:)` and can reload the original source.
 
 ## Appearance
 
@@ -616,6 +660,11 @@ A failed `start()` logs its reason at `ERROR`, and the thrown `AdWallException` 
 message. Logs identify SDK requests without naming Membrana hosts or endpoints.
 
 ## Examples
+
+Both public apps include **Web article**: a native introduction above the same Membrana Media
+article used on iOS, a content-sized WebView, one partial gate, bounded renderer recovery, and
+always-reachable retry controls. The Views app uses its Java callback bridge; Compose uses
+`AndroidView` and `AdWallGate`.
 
 Complete Views (Kotlin, with a Java callback bridge) and Jetpack Compose integrations live in the
 [`Android/`](https://github.com/notsy-bv/adwall_mobile_sdk_examples/tree/main/Android) folder of

@@ -8,9 +8,11 @@ import media.membrana.adwall.AdWallAppearance
 object DemoDesign {
     const val heading = "Choose a scenario"
     val scenarios = listOf(
+        // Keep the appended Web article row aligned across the app-owned demo copies.
         "Whole page" to "Protect the complete article from the first frame",
         "Part of screen" to "Keep the introduction visible and gate the remaining article",
         "Branded styling" to "Same whole-page coverage, restyled with publisher colors and fonts",
+        "Web article" to "Gate a web article and recover its content process",
     )
     val brandedAppearance = AdWallAppearance(
         buttonBackgroundColor = Color.rgb(216, 27, 96),

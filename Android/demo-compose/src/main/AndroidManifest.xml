@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <application android:name=".DemoApplication" android:label="AdWall Compose" android:allowBackup="false"
         android:supportsRtl="true" android:theme="@style/Theme.Demo.Article">
         <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713" />

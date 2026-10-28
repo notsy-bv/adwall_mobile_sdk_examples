@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
                 isFocusable = true
                 setOnClickListener {
                     startActivity(
-                        Intent(this@MainActivity, ArticleActivity::class.java)
+                        Intent(this@MainActivity, if (index == 3) WebArticleActivity::class.java else ArticleActivity::class.java)
                             .putExtra("partial", index == 1)
                             .putExtra("branded", index == 2),
                     )
