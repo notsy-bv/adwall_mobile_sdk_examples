@@ -10,7 +10,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 1
-        versionName = "1.0.2"
+        versionName = "1.0.3"
     }
     buildFeatures { buildConfig = true;  }
     compileOptions {
@@ -22,8 +22,8 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 dependencies {
     // Publisher integration: the SDK with the Google Mobile Ads SDK. To use GMA Next-Gen instead,
     // replace the line below with the commented one; the app code stays the same.
-    implementation("media.membrana:adwall-sdk:1.0.2")
-    // implementation("media.membrana:adwall-sdk-nextgen:1.0.2")
+    implementation("media.membrana:adwall-sdk:1.0.3")
+    // implementation("media.membrana:adwall-sdk-nextgen:1.0.3")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)

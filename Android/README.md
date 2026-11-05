@@ -48,12 +48,12 @@ Then add the SDK to your app module, with exactly one of the two artifacts:
 ```kotlin
 dependencies {
     // With the Google Mobile Ads SDK (play-services-ads):
-    implementation("media.membrana:adwall-sdk:1.0.2")
+    implementation("media.membrana:adwall-sdk:1.0.3")
     // Or, with GMA Next-Gen:
-    // implementation("media.membrana:adwall-sdk-nextgen:1.0.2")
+    // implementation("media.membrana:adwall-sdk-nextgen:1.0.3")
 
     // Add only for Jetpack Compose integration.
-    implementation("media.membrana:adwall-compose:1.0.2")
+    implementation("media.membrana:adwall-compose:1.0.3")
 }
 ```
 
