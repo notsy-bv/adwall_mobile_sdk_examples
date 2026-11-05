@@ -605,7 +605,7 @@
 			repositoryURL = "https://github.com/notsy-bv/adwall_mobile_sdk_ios_resources.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.2;
+				minimumVersion = 1.0.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
